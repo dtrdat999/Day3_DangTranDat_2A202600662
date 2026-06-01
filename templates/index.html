@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel AI Agent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-plane-departure"></i>
+                <span>Travel AI</span>
+            </div>
+            
+            <div class="settings-panel">
+                <h3>Settings</h3>
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">Agent Mode</span>
+                        <span class="setting-desc" id="mode-desc">Using full Agent with API tools</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="mode-toggle" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="info-panel">
+                <p><i class="fa-solid fa-circle-info"></i> <strong>Chatbot Mode</strong>: Standard LLM, no external APIs.</p>
+                <p><i class="fa-solid fa-robot"></i> <strong>Agent Mode</strong>: ReAct Agent with Google Flights, Weather & Search APIs.</p>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-container">
+            <header class="chat-header">
+                <h2><span id="current-mode-title">AI Travel Agent</span></h2>
+                <div class="status-indicator">
+                    <div class="dot online"></div>
+                    <span>Ready</span>
+                </div>
+            </header>
+
+            <div class="chat-box" id="chat-box">
+                <div class="message system">
+                    <div class="avatar"><i class="fa-solid fa-robot"></i></div>
+                    <div class="bubble">Xin chào! Tôi là Trợ lý du lịch AI. Tôi có thể giúp gì cho chuyến đi sắp tới của bạn?</div>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <form id="chat-form">
+                    <input type="text" id="user-input" placeholder="Type your travel request here (e.g. Find flights to Da Nang...)" autocomplete="off" required>
+                    <button type="submit" id="send-btn">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
